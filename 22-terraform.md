@@ -55,7 +55,7 @@ Primitive types hold a single, simple value.
 ### `string`
 A sequence of Unicode characters.
 
-```sh
+```hcl
 variable "region" {
   type    = string
   default = "ap-south-1"
@@ -65,7 +65,7 @@ variable "region" {
 ### `number`
 Whole integers or floating-point numbers.
 
-```sh
+```hcl
 variable "instance_count" {
   type    = number
   default = 3
@@ -75,7 +75,7 @@ variable "instance_count" {
 ### `bool`
 Boolean values (`true` or `false`) used for conditional logic.
 
-```sh
+```hcl
 variable "enable_monitoring" {
   type    = bool
   default = true
@@ -91,7 +91,7 @@ Collection types group multiple values of the **exact same type**.
 ### `list(<TYPE>)`
 An ordered sequence of items, indexed starting at `0` (e.g., `var.availability_zones[0]`). Duplicates are allowed.
 
-```sh
+```hcl
 variable "availability_zones" {
   type    = list(string)
   default = ["ap-south-1a", "ap-south-1b"]
@@ -101,7 +101,7 @@ variable "availability_zones" {
 ### `set(<TYPE>)`
 An unordered collection of unique items. Duplicates are automatically removed, and elements cannot be accessed by index.
 
-```sh
+```hcl
 variable "allowed_ports" {
   type    = set(number)
   default = [80, 443, 8080]
@@ -111,7 +111,7 @@ variable "allowed_ports" {
 ### `map(<TYPE>)`
 Key-value pairs where keys are always strings and all values share the same `<TYPE>`.
 
-```sh
+```hcl
 variable "resource_tags" {
   type = map(string)
   default = {
@@ -130,7 +130,7 @@ Structural types group multiple values that can have **different types**.
 ### `object({ <ATTR> = <TYPE>, ... })`
 A map-like structure with fixed attribute names and specific types for each attribute. Supports `optional()` attributes with optional default values.
 
-```sh
+```hcl
 variable "server_config" {
   type = object({
     hostname   = string
@@ -148,7 +148,7 @@ variable "server_config" {
 ### `tuple([<TYPE>, <TYPE>, ...])`
 A list-like structure with a fixed length and a specific type required at each exact position.
 
-```sh
+```hcl
 variable "subnet_rule" {
   type    = tuple([string, number, bool])
   default = ["10.0.1.0/24", 100, true]
@@ -162,7 +162,7 @@ variable "subnet_rule" {
 ### `any`
 A placeholder that accepts any type. If used inside a collection (such as `list(any)` or `map(any)`), Terraform requires all elements to convert to a single shared type at runtime.
 
-```sh
+```hcl
 variable "flexible_input" {
   type    = any
   default = "can-be-anything"
@@ -172,7 +172,7 @@ variable "flexible_input" {
 ### `null` (Special Value)
 Represents the absence of a value. While `null` is not a type itself (you cannot set `type = null`), you can assign `default = null` to any variable type to make it optional when no default value makes sense.
 
-```sh
+```hcl
 variable "custom_vpc_id" {
   type    = string
   default = null
@@ -185,7 +185,7 @@ variable "custom_vpc_id" {
 
 Complex types can be nested inside one another to model structured infrastructure configurations, such as `list(object(...))` or `map(list(string))`.
 
-```sh
+```hcl
 variable "security_group_rules" {
   type = list(object({
     port        = number
