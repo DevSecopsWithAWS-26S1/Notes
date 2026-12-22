@@ -1,6 +1,6 @@
 ## for_each 
 * incount we used list to loop the values 
-* for_each we use set or map for loop th evalues 
+* for_each we use set or map for loop the values 
 
 
 ### set :
